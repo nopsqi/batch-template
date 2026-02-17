@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: batch-template
+
+  # H2 Database Configuration (required for Spring Batch Job Repository)
+  datasource:
+    url: jdbc:h2:mem:batchdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+
+  # Spring Batch Configuration
+  # Prevent jobs from running automatically on startup
+  batch:
+    job:
+      enabled: false
+
+server:
+  port: 8080
+
+# Logging
+logging:
+  level:
+    org.springframework.batch: INFO
